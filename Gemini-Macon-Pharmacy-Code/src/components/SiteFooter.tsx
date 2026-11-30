@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FillerMarker } from "@/components/FillerMarker";
 import { PHARMACY } from "@/lib/pharmacy";
 import { MaconLogo } from "./MaconLogo";
 
@@ -13,45 +14,41 @@ export function SiteFooter() {
             <Link href="/" aria-label="Macon Pharmacy Home">
               <MaconLogo variant="footer" />
             </Link>
-            <p>
-              Locally owned and operated in Westside Macon, serving Middle
-              Georgia with personal pharmacy care, free pickup &amp; delivery,
-              and honest savings.
-            </p>
+            <p>Local prescription care for Macon and Middle Georgia.</p>
           </div>
 
           <div>
-            <div className="footer-heading">Pharmacy</div>
+            <div className="footer-heading">Services</div>
             <ul className="footer-links">
               <li>
-                <Link href="/services">Our Services</Link>
+                <Link href="/services">All Services</Link>
               </li>
               <li>
-                <Link href="/special-offers">Special Offers</Link>
+                <Link href="/services/delivery">Free Delivery</Link>
               </li>
               <li>
-                <Link href="/about">About Vijay Patel &amp; Team</Link>
+                <Link href="/insurance-medicare">Insurance &amp; Medicare</Link>
               </li>
               <li>
-                <Link href="/faqs">Frequently Asked Questions</Link>
+                <Link href="/about-us">About Us</Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <div className="footer-heading">Patients &amp; Providers</div>
+            <div className="footer-heading">Patients</div>
             <ul className="footer-links">
               <li>
-                <Link href="/contact">Refills, Transfers &amp; Contact</Link>
+                <Link href="/refill">Refill a Prescription</Link>
               </li>
               <li>
-                <Link href="/doctors">For Local Doctors &amp; Clinics</Link>
+                <Link href="/transfer">Transfer to Us</Link>
               </li>
               <li>
-                <Link href="/medicine-lookup">Medicine Lookup</Link>
+                <Link href="/frequently-asked-questions">FAQs</Link>
               </li>
               <li>
-                <Link href="/anti-steering">GPA Anti-Steering Notice</Link>
+                <Link href="/medicine-lookup">Medication Information</Link>
               </li>
             </ul>
           </div>
@@ -74,8 +71,12 @@ export function SiteFooter() {
             <p className="footer-contact-line">
               {PHARMACY.hoursShort}
               <br />
-              {PHARMACY.hoursWeekend}
+              {PHARMACY.hoursWeekendLine}
             </p>
+            <div className="footer-heading" style={{ marginTop: "18px" }}>
+              Social
+            </div>
+            <FillerMarker />
           </div>
         </div>
 
@@ -84,10 +85,12 @@ export function SiteFooter() {
             &copy; {year} {PHARMACY.name}. All rights reserved.
           </div>
           <div className="footer-legal">
-            <Link href="/privacy">Privacy &amp; HIPAA Policy</Link>
-            <Link href="/ada">ADA Compliance</Link>
-            <Link href="/anti-steering">GPA Steering Notice</Link>
-            <Link href="/contact">Contact Us</Link>
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/notice-of-privacy-practices">
+              Notice of Privacy Practices
+            </Link>
+            <Link href="/accessibility">Accessibility</Link>
+            <Link href="/terms">Terms of Use</Link>
           </div>
         </div>
       </div>

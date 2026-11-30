@@ -17,12 +17,19 @@ export default function NotFound() {
           </a>
           .
         </p>
-        <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: "12px",
+            justifyContent: "center",
+            flexWrap: "wrap",
+          }}
+        >
           <Link href="/" className="btn btn-primary">
             Return Home
           </Link>
-          <Link href="/contact" className="btn btn-outline">
-            Contact Us
+          <Link href="/contact-us" className="btn btn-outline">
+            Visit &amp; Contact
           </Link>
         </div>
       </div>

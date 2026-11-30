@@ -27,10 +27,10 @@ function getMaconEasternStatus(): StatusInfo {
   const openEnd = 18 * 60; // 6:00 PM
 
   if (isWeekday && minutesFromMidnight >= openStart && minutesFromMidnight < openEnd) {
-    return { isOpen: true, label: "Open Now (Until 6:00 PM ET)" };
+    return { isOpen: true, label: "Open Now (Until 6:00 pm)" };
   }
 
-  return { isOpen: false, label: "Closed Now · Opens Mon–Fri 8:00 AM" };
+  return { isOpen: false, label: "Closed Now · Opens Monday–Friday 8:00 am" };
 }
 
 export function OpenStatusBadge() {
@@ -48,7 +48,7 @@ export function OpenStatusBadge() {
     return (
       <span className="status-inline">
         <span className="status-dot" aria-hidden="true" />
-        <span>Mon–Fri: 8:00 AM – 6:00 PM ET</span>
+        <span>Monday–Friday: 8:00 am–6:00 pm</span>
       </span>
     );
   }

@@ -2,18 +2,22 @@
 
 Production-ready multi-page website for **Macon Pharmacy** (`4683 Log Cabin Dr., Macon, GA 31204`) built with **Next.js 16 (App Router + TypeScript)** and styled directly to the Macon Pharmacy logo palette (Macon Crimson `#A30B0E` & Heritage Blue `#1A428A`).
 
-## Pages Included (11 Clean SEO Routes)
+## Pages
 - `/` — Home
-- `/services` — Pharmacy Services
-- `/special-offers` — In-Store Special Offers
-- `/doctors` — Local Doctors & Prescribers (with 1-click Copy buttons)
-- `/about` — About Us & Vijay Patel, RPh
-- `/medicine-lookup` — Medicine Lookup Resources
-- `/faqs` — Frequently Asked Questions
-- `/contact` — Contact, Refills & HIPAA-Conscious Callback Form
-- `/anti-steering` — GPA Anti-Steering Notice
-- `/privacy` — Privacy & HIPAA Policy
-- `/ada` — ADA Accessibility Compliance
+- `/services` — All Services
+- `/services/delivery` — Free Delivery
+- `/insurance-medicare` — Insurance & Medicare
+- `/about-us` — About Us
+- `/refill` — Refill a Prescription
+- `/transfer` — Transfer to Us
+- `/frequently-asked-questions` — FAQs
+- `/medicine-lookup` — Medication Information
+- `/news-updates` — Pharmacy Updates (not in the menu until there is current content)
+- `/special-offers` — Special Offers (not in the menu until there is a current offer)
+- `/contact-us` — Visit & Contact
+- `/privacy`, `/notice-of-privacy-practices`, `/accessibility`, `/terms` — footer notices, awaiting approved documents
+
+Content source: `docs/content-spec.md`. Refill and transfer actions call (478) 812-8980. Do not add a form that collects prescription numbers, medication names, dates of birth, or conditions.
 
 ## Quick Start (Local Development)
 
@@ -42,6 +46,6 @@ git push -u origin main
 
 ## Pre-Launch Checklist (Before Pointing `maconpharmacy.com`)
 
-1. **Add verified NPI & NCPDP numbers:** Open `src/lib/pharmacy.ts` and replace `[Add Verified NPI]` and `[Add Verified NCPDP]`.
-2. **Add real photography:** Place `storefront.jpg` and `vijay-patel.jpg` inside `public/images/` and swap the placeholder slots in `src/app/page.tsx` and `src/app/about/page.tsx` with `next/image`.
-3. **Connect the callback form (optional):** Wire `src/components/CallbackForm.tsx` to a lightweight email route (e.g., Resend or Formspree) for non-PHI callback notifications, or paste a HIPAA-compliant refill portal link (such as RxLocal or PioneerRx) into `refillPortalUrl` in `src/lib/pharmacy.ts`.
+1. **Approved notices:** Replace the filler markers on Privacy Policy, Notice of Privacy Practices, Accessibility, and Terms of Use with the pharmacy's approved documents.
+2. **Storefront photo and pharmacist biography:** The pharmacist portrait is the photo already published on maconpharmacy.com. Add a storefront photo and Vijay Patel's background only after the owner supplies them.
+3. **Refill and transfer:** Both actions call `tel:+14788128980` until a real pharmacy workflow is connected. Do not show a successful online submission that does not reach the pharmacy.

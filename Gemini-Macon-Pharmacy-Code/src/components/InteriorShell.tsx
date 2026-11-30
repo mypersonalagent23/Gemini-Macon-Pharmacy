@@ -4,8 +4,9 @@ import { PHARMACY } from "@/lib/pharmacy";
 
 interface InteriorShellProps {
   title: string;
-  subtitle: string;
+  subtitle?: string;
   breadcrumbLabel: string;
+  parentCrumb?: { href: string; label: string };
   children: ReactNode;
 }
 
@@ -13,6 +14,7 @@ export function InteriorShell({
   title,
   subtitle,
   breadcrumbLabel,
+  parentCrumb,
   children,
 }: InteriorShellProps) {
   return (
@@ -22,10 +24,16 @@ export function InteriorShell({
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span aria-hidden="true">/</span>
+            {parentCrumb ? (
+              <>
+                <Link href={parentCrumb.href}>{parentCrumb.label}</Link>
+                <span aria-hidden="true">/</span>
+              </>
+            ) : null}
             <span>{breadcrumbLabel}</span>
           </nav>
           <h1>{title}</h1>
-          <p>{subtitle}</p>
+          {subtitle ? <p>{subtitle}</p> : null}
         </div>
       </section>
 
@@ -39,15 +47,17 @@ export function InteriorShell({
               {PHARMACY.phoneDisplay}
             </a>
             <p style={{ fontSize: "14.5px" }}>
-              Prescriber Fax:{" "}
-              <span className="mono">{PHARMACY.faxDisplay}</span>
+              Fax: <span className="mono">{PHARMACY.faxDisplay}</span>
             </p>
             <div className="rail-actions">
               <a href={PHARMACY.phoneHref} className="btn btn-primary btn-sm">
-                Call Pharmacy Now
+                Call the Pharmacy
               </a>
-              <Link href="/contact" className="btn btn-outline btn-sm">
-                Request Transfer / Callback
+              <Link href="/refill" className="btn btn-blue btn-sm">
+                Refill a Prescription
+              </Link>
+              <Link href="/transfer" className="btn btn-blue btn-sm">
+                Transfer to Us
               </Link>
             </div>
           </div>
@@ -55,11 +65,13 @@ export function InteriorShell({
           <div className="rail-section">
             <div className="rail-heading">Pharmacy Hours</div>
             <p style={{ fontSize: "15px", color: "var(--ink)" }}>
-              <strong>Monday – Friday</strong>
+              <strong>{PHARMACY.hoursWeekday}</strong>
               <br />
-              <span className="mono">8:00 AM – 6:00 PM</span>
+              <span className="mono">{PHARMACY.hoursWeekdayTime}</span>
             </p>
-            <p style={{ fontSize: "14.5px" }}>Saturday &amp; Sunday: Closed</p>
+            <p style={{ fontSize: "14.5px" }}>
+              {PHARMACY.hoursWeekend}: {PHARMACY.hoursWeekendTime}
+            </p>
           </div>
 
           <div className="rail-section">
@@ -75,7 +87,7 @@ export function InteriorShell({
               rel="noopener noreferrer"
               className="text-link"
             >
-              Get Directions in Google Maps &rarr;
+              Get Directions &rarr;
             </a>
           </div>
         </aside>

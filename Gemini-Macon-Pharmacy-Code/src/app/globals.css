@@ -233,6 +233,10 @@ summary:focus-visible {
   flex-shrink: 0;
 }
 
+.mobile-action-bar {
+  display: none;
+}
+
 .menu-toggle {
   display: none;
   align-items: center;
@@ -549,7 +553,7 @@ p:last-child {
    ========================================================= */
 .quick-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-bottom: 1px solid var(--hairline);
   background: #ffffff;
 }
@@ -816,6 +820,7 @@ p:last-child {
 .service-entry {
   padding: 28px 0;
   border-bottom: 1px solid var(--hairline);
+  scroll-margin-top: 96px;
 }
 
 .service-entry:first-child {
@@ -1102,12 +1107,21 @@ p:last-child {
    RESPONSIVE BREAKPOINTS
    ========================================================= */
 @media (max-width: 1080px) {
-  .primary-nav {
-    gap: 16px;
-  }
-
+  .primary-nav,
   .header-cta {
     display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-action-bar {
+    display: grid;
+  }
+
+  body {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
   }
 }
 
@@ -1191,4 +1205,171 @@ p:last-child {
   .offer-panel {
     padding: 26px 22px;
   }
+}
+
+/* =========================================================
+   NAV DROPDOWNS, MOBILE ACTIONS, CONTENT MARKERS
+   ========================================================= */
+.nav-item {
+  position: relative;
+}
+
+.nav-link--button {
+  background: none;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.nav-link--menu::after {
+  content: "";
+  display: inline-block;
+  margin-left: 6px;
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  transform: translateY(1px);
+}
+
+.nav-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 0;
+  min-width: 240px;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  z-index: 30;
+}
+
+.nav-item:hover > .nav-dropdown,
+.nav-item:focus-within > .nav-dropdown {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-dropdown a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.nav-dropdown a:hover,
+.nav-dropdown a.is-active {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.mobile-nav-label {
+  display: block;
+  padding: 13px 0 2px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.mobile-nav-sub {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 8px 14px;
+}
+
+.mobile-nav-sub li {
+  border-bottom: none;
+}
+
+.mobile-nav-sub a {
+  padding: 8px 0;
+  font-weight: 500;
+  font-size: 15.5px;
+}
+
+.mobile-action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -8px 24px rgba(15, 36, 77, 0.12);
+}
+
+.mobile-action-bar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 10px 8px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.mobile-action-bar a:hover {
+  color: #ffffff;
+}
+
+.mobile-action-bar a:nth-child(1) {
+  background: var(--navy);
+}
+
+.mobile-action-bar a:nth-child(2) {
+  background: var(--crimson);
+}
+
+.mobile-action-bar a:nth-child(3) {
+  background: var(--blue);
+}
+
+.mobile-action-bar a[aria-current="page"] {
+  box-shadow: inset 0 -3px 0 #ffffff;
+}
+
+.photo-frame--image {
+  padding: 0;
+  background: #ffffff;
+}
+
+.photo-frame--image img {
+  object-fit: contain;
+}
+
+.filler-marker {
+  display: block;
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1.5px dashed var(--crimson);
+  border-radius: var(--radius-md);
+  background: var(--crimson-soft);
+  color: var(--crimson);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.step-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.step-list li {
+  padding: 18px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.step-list h3 {
+  margin-bottom: 6px;
+}
+
+.site-footer .filler-marker {
+  margin-top: 0;
 }
