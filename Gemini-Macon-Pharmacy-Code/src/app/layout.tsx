@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | Macon Pharmacy",
   },
   description:
-    "Locally owned independent pharmacy at 4683 Log Cabin Dr. in Macon, GA. Free local pickup and delivery, most insurances accepted, Medicare Part D reviews, and personal care from Vijay Patel, RPh.",
+    "Macon Pharmacy is a locally owned independent pharmacy at 4683 Log Cabin Dr. in Macon, GA. Refill or transfer a prescription, ask about free pickup and delivery, and talk with pharmacist Vijay Patel.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

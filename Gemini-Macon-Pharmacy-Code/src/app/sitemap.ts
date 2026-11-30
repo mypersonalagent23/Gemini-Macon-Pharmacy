@@ -5,21 +5,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
     "/services",
-    "/special-offers",
-    "/doctors",
-    "/about",
+    "/services/delivery",
+    "/insurance-medicare",
+    "/about-us",
+    "/refill",
+    "/transfer",
+    "/frequently-asked-questions",
     "/medicine-lookup",
-    "/faqs",
-    "/contact",
-    "/anti-steering",
+    "/news-updates",
+    "/special-offers",
+    "/contact-us",
     "/privacy",
-    "/ada",
+    "/notice-of-privacy-practices",
+    "/accessibility",
+    "/terms",
   ];
 
   return routes.map((route) => ({
     url: `${PHARMACY.domain}${route}`,
     lastModified: new Date(),
-    changeFrequency: route === "" || route === "/special-offers" ? "weekly" : "monthly",
-    priority: route === "" ? 1.0 : 0.8,
+    changeFrequency:
+      route === "" || route === "/news-updates" || route === "/special-offers"
+        ? "weekly"
+        : "monthly",
+    priority: route === "" ? 1 : route === "/refill" || route === "/transfer" ? 0.9 : 0.7,
   }));
 }
